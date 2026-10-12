@@ -8,6 +8,14 @@
 </head>
 <body>
     <h1>Catalogue des produits</h1>
+    @auth
+    <p>Connecté : {{ auth()->user()->name }}</p>
+
+    <form action="{{ route('logout') }}" method="POST">
+        @csrf
+        <button type="submit">Se déconnecter</button>
+    </form>
+@endauth
 
     @if($produits->isEmpty())
         <p>Aucun produit disponible pour le moment.</p>
