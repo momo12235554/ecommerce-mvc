@@ -19,6 +19,7 @@
                     <th>Catégorie</th>
                     <th>Prix HT</th>
                     <th>Stock</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -28,6 +29,20 @@
                         <td>{{ $produit->type_p }}</td>
                         <td>{{ $produit->prix_ht }} €</td>
                         <td>{{ $produit->stock_p }}</td>
+                        <td>
+    <a href="{{ route('produits.edit', $produit) }}">Modifier</a>
+
+    <form action="{{ route('produits.destroy', $produit) }}"
+          method="POST"
+          style="display:inline;"
+          onsubmit="return confirm('Voulez-vous vraiment supprimer ce produit ?');">
+
+        @csrf
+        @method('DELETE')
+
+        <button type="submit">Supprimer</button>
+    </form>
+</td>
                     </tr>
                 @endforeach
             </tbody>
