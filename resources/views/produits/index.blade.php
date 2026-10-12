@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des produits</title>
+</head>
+<body>
+    <h1>Catalogue des produits</h1>
+
+    @if($produits->isEmpty())
+        <p>Aucun produit disponible pour le moment.</p>
+    @else
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Catégorie</th>
+                    <th>Prix HT</th>
+                    <th>Stock</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($produits as $produit)
+                    <tr>
+                        <td>{{ $produit->designation_p }}</td>
+                        <td>{{ $produit->type_p }}</td>
+                        <td>{{ $produit->prix_ht }} €</td>
+                        <td>{{ $produit->stock_p }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    @endif
+</body>
+</html>
